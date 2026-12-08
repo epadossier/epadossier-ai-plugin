@@ -1,0 +1,28 @@
+{
+  "name": "epadossier",
+  "displayName": "EPAdossier",
+  "version": "1.0.0",
+  "description": "Work with your energy-label office in EPAdossier: look up dossiers, projects, visits, quotations and invoices, get production and revenue numbers, answer regulation questions with cited passages from BRL 9500, ISSO and NTA 8800, check dossiers for completeness and prepare new relations, projects and dossiers.",
+  "author": {
+    "name": "EPAdossier",
+    "url": "https://epadossier.nl"
+  },
+  "homepage": "https://epadossier.nl",
+  "repository": "https://github.com/epadossier/epadossier-ai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "energy-label",
+    "energielabel",
+    "nta-8800",
+    "brl-9500",
+    "dossiers",
+    "planning",
+    "invoicing",
+    "netherlands"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://epadossier.nl/docs",
+  "supportUrl": "https://epadossier.nl/contact",
+  "privacyPolicyUrl": "https://epadossier.nl/privacy",
+  "termsOfServiceUrl": "https://epadossier.nl/terms"
+}

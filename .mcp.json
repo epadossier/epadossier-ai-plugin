@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "epadossier": {
+      "type": "http",
+      "url": "https://epadossier.nl/api/mcp"
+    }
+  }
+}

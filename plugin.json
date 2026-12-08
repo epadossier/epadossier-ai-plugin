@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "epadossier",
+  "version": "1.0.0",
+  "description": "Work with your energy-label office in EPAdossier: look up dossiers, projects, visits, quotations and invoices, get production and revenue numbers, answer regulation questions with cited passages from BRL 9500, ISSO and NTA 8800, check dossiers for completeness and prepare new relations, projects and dossiers.",
+  "author": {
+    "name": "EPAdossier",
+    "url": "https://epadossier.nl"
+  },
+  "homepage": "https://epadossier.nl",
+  "license": "MIT",
+  "keywords": [
+    "energy-label",
+    "energielabel",
+    "nta-8800",
+    "brl-9500",
+    "dossiers",
+    "planning",
+    "invoicing",
+    "netherlands"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "EPAdossier",
+        "shortDescription": "Energy-label dossiers, planning and invoicing",
+        "longDescription": "EPAdossier is the work system of Dutch energy-label offices and certificate holders: relations, projects, addresses, dossiers, visits, quotations, invoices, quality audits and the quality handbook in one place. Connect it to ask about your own work: which dossiers are open or waiting, what is planned this week, which quotations and invoices are outstanding, and how production and revenue developed per month, advisor or customer. Look up rules in BRL 9500, ISSO and NTA 8800 with the passage quoted, and search your own quality handbook. Check whether a dossier is complete, and prepare new relations, projects, dossiers, quotations and invoices from an email or a list of addresses; every change is shown to you first. Mail to customers, planning visits, completing and registering dossiers and payments stay in EPAdossier itself. You need an EPAdossier account to use this plugin.",
+        "developerName": "EPAdossier",
+        "category": "Productivity",
+        "websiteURL": "https://epadossier.nl",
+        "supportURL": "https://epadossier.nl/contact",
+        "privacyPolicyURL": "https://epadossier.nl/privacy",
+        "termsOfServiceURL": "https://epadossier.nl/terms",
+        "defaultPrompt": [
+          "Welke dossiers lopen er nog en waar wachten ze op?",
+          "Hoeveel energielabels hebben we per maand gemaakt dit jaar, per adviseur?",
+          "Wat zegt de NTA 8800 over de bepaling van de gebruiksoppervlakte?"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Open work",
+              "prompt": "Which dossiers are still in progress, and which of them have been waiting the longest?",
+              "tools_triggered": "listEPAdossierRecords",
+              "expected_behavior": "Lists the dossiers in progress the member may see, oldest first, with their address, status and how long they have been open. Does not change anything."
+            },
+            {
+              "description": "Production per month",
+              "prompt": "How many dossiers did we complete per month this year?",
+              "tools_triggered": "queryEPAdossierData",
+              "expected_behavior": "Runs one aggregate query grouped by month for this year and states the numbers per month with the period they cover."
+            },
+            {
+              "description": "Regulation question with a citation",
+              "prompt": "According to NTA 8800, how is the usable floor area (gebruiksoppervlakte) determined?",
+              "tools_triggered": "searchRegulations, getRegulationPassage",
+              "expected_behavior": "Searches the regulations, reads the passage and answers with the rule and a citation of the document and section it comes from."
+            },
+            {
+              "description": "Look up one record",
+              "prompt": "Find the dossier for Kerkstraat 12 and tell me what is still missing.",
+              "tools_triggered": "searchEPAdossier, getEPAdossierEntity, getEPAdossierReferenceData",
+              "expected_behavior": "Finds the dossier, opens it, checks its validation details and lists what is missing. Does not change anything."
+            },
+            {
+              "description": "Create a relation after confirmation",
+              "prompt": "Add Bakkerij De Vries, info@bakkerijdevries.nl, as a new business relation.",
+              "tools_triggered": "prepareEPAdossierWorkflow, performEPAdossierAction",
+              "expected_behavior": "Prepares the new relation, shows what will be created, and after the user confirms creates it and reports the result."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General knowledge unrelated to the user's EPAdossier data",
+              "prompt": "What will the weather be like in Utrecht tomorrow?"
+            },
+            {
+              "description": "Writing that needs no account data",
+              "prompt": "Write a LinkedIn post about why an energy label matters when selling a house."
+            },
+            {
+              "description": "A personal energy question, not the office's work",
+              "prompt": "How can I lower the gas bill of my own apartment?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release: open work and planning, production and revenue reports, regulation answers with citations, dossier checks and preparing new relations, projects and dossiers."
+      }
+    }
+  }
+}

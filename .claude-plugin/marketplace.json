@@ -1,0 +1,17 @@
+{
+  "name": "epadossier",
+  "owner": {
+    "name": "EPAdossier",
+    "url": "https://epadossier.nl"
+  },
+  "metadata": {
+    "description": "The official EPAdossier plugin: your energy-label office's dossiers, planning, quotations, invoices and regulations in Claude."
+  },
+  "plugins": [
+    {
+      "name": "epadossier",
+      "source": "./",
+      "description": "Work with your energy-label office in EPAdossier: look up dossiers, projects, visits, quotations and invoices, get production and revenue numbers, answer regulation questions with cited passages from BRL 9500, ISSO and NTA 8800, check dossiers for completeness and prepare new relations, projects and dossiers."
+    }
+  ]
+}
