@@ -20,7 +20,7 @@
     "invoicing",
     "netherlands"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://epadossier.nl/docs",
   "supportUrl": "https://epadossier.nl/contact",
   "privacyPolicyUrl": "https://epadossier.nl/privacy",

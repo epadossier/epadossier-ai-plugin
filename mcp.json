@@ -3,17 +3,7 @@
   "mcpServers": {
     "epadossier": {
       "type": "streamable-http",
-      "url": "https://epadossier.nl/api/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      }
+      "url": "https://epadossier.nl/api/mcp"
     }
   }
 }
